@@ -1,0 +1,151 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserPrivateProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'fullName', 'nickname', 'email', 'school', 'grade', 'avatar',
+          'soundEnabled', 'totalPoints', 'totalGamesPlayed', 'level', 'currentXp',
+          'streakDays', 'lastActiveDate', 'unlockedBadgeIds', 'gameStats',
+          'activityHistory', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'fullName', 'nickname', 'email', 'school', 'grade', 'avatar',
+          'soundEnabled', 'totalPoints', 'totalGamesPlayed', 'level', 'currentXp',
+          'streakDays', 'lastActiveDate', 'unlockedBadgeIds', 'gameStats',
+          'competitiveStats', 'activityHistory', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80
+        && data.nickname is string && data.nickname.size() >= 2 && data.nickname.size() <= 30
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.school is string && data.school.size() >= 2 && data.school.size() <= 80
+        && data.grade is string && data.grade in [
+          '3° COAR', '4° COAR', '5° COAR',
+          '1° Secundaria', '2° Secundaria', '3° Secundaria', '4° Secundaria', '5° Secundaria'
+        ]
+        && data.avatar is string && data.avatar in ['condor', 'puma', 'colibri', 'alpaca', 'amauta', 'chaski']
+        && data.soundEnabled is bool
+        && data.totalPoints is number && data.totalPoints >= 0 && data.totalPoints <= 10000000
+        && data.totalGamesPlayed is number && data.totalGamesPlayed >= 0 && data.totalGamesPlayed <= 1000000
+        && data.level is number && data.level >= 1 && data.level <= 1000
+        && data.currentXp is number && data.currentXp >= 0 && data.currentXp < 250
+        && data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 10000
+        && data.lastActiveDate is string && data.lastActiveDate.size() >= 8 && data.lastActiveDate.size() <= 20
+        && data.unlockedBadgeIds is list && data.unlockedBadgeIds.size() <= 60
+        && (data.unlockedBadgeIds.size() == 0 || data.unlockedBadgeIds[0] is string)
+        && data.gameStats is map && data.gameStats.size() <= 20
+        && (!('competitiveStats' in data) || (data.competitiveStats is map && data.competitiveStats.size() <= 10))
+        && data.activityHistory is list && data.activityHistory.size() <= 50
+        && (data.activityHistory.size() == 0 || data.activityHistory[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'uid', 'nickname', 'school', 'grade', 'avatar', 'points', 'streak', 'level', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'nickname', 'school', 'grade', 'avatar', 'points', 'gamesPlayed', 'streak', 'level', 'badgesCount', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.nickname is string && data.nickname.size() >= 2 && data.nickname.size() <= 30
+        && data.school is string && data.school.size() >= 2 && data.school.size() <= 80
+        && data.grade is string && data.grade.size() >= 2 && data.grade.size() <= 30
+        && data.avatar is string && data.avatar in ['condor', 'puma', 'colibri', 'alpaca', 'amauta', 'chaski']
+        && data.points is number && data.points >= 0 && data.points <= 10000000
+        && (!('gamesPlayed' in data) || (data.gamesPlayed is number && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000))
+        && data.streak is number && data.streak >= 0 && data.streak <= 10000
+        && data.level is number && data.level >= 1 && data.level <= 1000
+        && (!('badgesCount' in data) || (data.badgesCount is number && data.badgesCount >= 0 && data.badgesCount <= 100))
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: Private Student Profiles (PII Isolated) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isVerified() && resource.data.uid == request.auth.uid;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivateProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivateProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Update Profile / Settings
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'nickname', 'school', 'grade', 'avatar', 'soundEnabled', 'updatedAt'
+          ]) ||
+          // Action 2: Record Game Completion / Reset Progress
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'totalPoints', 'totalGamesPlayed', 'level', 'currentXp',
+            'streakDays', 'lastActiveDate', 'unlockedBadgeIds', 'gameStats',
+            'competitiveStats', 'activityHistory', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    // --- Collection: Public Leaderboard (No PII) ---
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && isVerified();
+      allow list: if isVerified() && resource.data.points >= 0;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'nickname', 'school', 'grade', 'avatar', 'points', 'gamesPlayed', 'streak', 'level', 'badgesCount', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

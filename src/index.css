@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand-primary: #8FE16B;
+  --color-brand-accent: #A6E879;
+  --color-brand-dark: #063D35;
+  --color-brand-mint: #EEF6EA;
+  --color-text-main: #192522;
+  --color-text-muted: #75817A;
+}
+
+body {
+  background-color: #EEF6EA;
+  color: #192522;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible focus ring across all interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #063D35;
+  outline-offset: 2px;
+}
+
+/* Smooth compositor-only animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bounceIn {
+  animation: bounceIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-bounceIn {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EEF6EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4DEC0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #99C694;
+}
+
+/* Card flip 3D utilities for Memoria Activa */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* KaTeX textbook equation typesetting */
+.yachay-math .katex {
+  font-size: 1.05em;
+}
+.yachay-math .katex-display {
+  margin: 0.65rem 0;
+  padding: 0.65rem 0.9rem;
+  background: rgba(238, 246, 234, 0.55);
+  border: 1px solid #DCE8D8;
+  border-radius: 0.875rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+.yachay-math-dark .katex-display {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(143, 225, 107, 0.25);
+}
+.yachay-math .katex-display > .katex {
+  font-size: 1.18em;
+}
+.yachay-math-card .katex {
+  font-size: 0.88em;
+  max-width: 100%;
+}
+.yachay-math-card .katex-html {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+.yachay-math-card .katex-display {
+  margin: 0.15rem 0;
+  padding: 0.15rem 0.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+.yachay-math-card .katex-display > .katex {
+  font-size: 0.9em;
+}

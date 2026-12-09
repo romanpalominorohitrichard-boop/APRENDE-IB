@@ -1,0 +1,6 @@
+{
+  "name": "YACHAY OFFLINE - Plataforma de Juegos Educativos",
+  "description": "Plataforma educativa interactiva offline con juegos de matemática, comunicación, ciencia, lógica y cultura para estudiantes de secundaria de COAR Apurímac.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

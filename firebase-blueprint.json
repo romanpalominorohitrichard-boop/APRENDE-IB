@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Perfil privado y progreso académico completo de un estudiante autenticado en Yachay Offline.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "ID único de Firebase Auth del estudiante",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nombre completo del estudiante",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Apodo visible del explorador",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico verificado del estudiante",
+          "maxLength": 120
+        },
+        "school": {
+          "type": "string",
+          "description": "Institución educativa o sede COAR",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["3° COAR", "4° COAR", "5° COAR", "1° Secundaria", "2° Secundaria", "3° Secundaria", "4° Secundaria", "5° Secundaria"],
+          "description": "Grado académico"
+        },
+        "avatar": {
+          "type": "string",
+          "enum": ["condor", "puma", "colibri", "alpaca", "amauta", "chaski"],
+          "description": "Identificador de avatar"
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Preferencia de efectos de sonido"
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "Puntos totales acumulados"
+        },
+        "totalGamesPlayed": {
+          "type": "number",
+          "description": "Cantidad de partidas completadas"
+        },
+        "level": {
+          "type": "number",
+          "description": "Nivel actual del estudiante"
+        },
+        "currentXp": {
+          "type": "number",
+          "description": "Experiencia acumulada en el nivel actual"
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Días consecutivos de aprendizaje"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "Última fecha activa YYYY-MM-DD",
+          "maxLength": 20
+        },
+        "unlockedBadgeIds": {
+          "type": "array",
+          "description": "Lista de IDs de insignias desbloqueadas (máx. 60)"
+        },
+        "gameStats": {
+          "type": "object",
+          "description": "Estadísticas agregadas por juego (hasta 20 juegos)"
+        },
+        "competitiveStats": {
+          "type": "object",
+          "description": "Métricas competitivas acumuladas (partidas perfectas, sin pistas en Avanzado, asignaturas dominadas y racha de precisión)"
+        },
+        "activityHistory": {
+          "type": "array",
+          "description": "Historial reciente de hasta 50 actividades"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación del perfil"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Última actualización del perfil"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "nickname",
+        "email",
+        "school",
+        "grade",
+        "avatar",
+        "soundEnabled",
+        "totalPoints",
+        "totalGamesPlayed",
+        "level",
+        "currentXp",
+        "streakDays",
+        "lastActiveDate",
+        "unlockedBadgeIds",
+        "gameStats",
+        "activityHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicLeaderboardEntry": {
+      "title": "PublicLeaderboardEntry",
+      "description": "Entrada pública (sin PII) para la tabla de posiciones de Yachay Offline.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID del estudiante propietario",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Apodo público del estudiante",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "school": {
+          "type": "string",
+          "description": "Colegio o sede",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "grade": {
+          "type": "string",
+          "description": "Grado académico",
+          "maxLength": 30
+        },
+        "avatar": {
+          "type": "string",
+          "enum": ["condor", "puma", "colibri", "alpaca", "amauta", "chaski"],
+          "description": "Avatar público"
+        },
+        "points": {
+          "type": "number",
+          "description": "Puntaje total en el ranking"
+        },
+        "gamesPlayed": {
+          "type": "number",
+          "description": "Cantidad total de partidas jugadas"
+        },
+        "streak": {
+          "type": "number",
+          "description": "Racha vigente en días"
+        },
+        "level": {
+          "type": "number",
+          "description": "Nivel actual"
+        },
+        "badgesCount": {
+          "type": "number",
+          "description": "Cantidad de insignias desbloqueadas"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de actualización"
+        }
+      },
+      "required": [
+        "uid",
+        "nickname",
+        "school",
+        "grade",
+        "avatar",
+        "points",
+        "streak",
+        "level",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Perfil privado y progreso de aprendizaje del estudiante, accesible únicamente por el propietario autenticado y verificado."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/PublicLeaderboardEntry" },
+      "description": "Clasificación pública sin información personal identificable (PII) para mostrar posiciones entre estudiantes verificados."
+    }
+  }
+}

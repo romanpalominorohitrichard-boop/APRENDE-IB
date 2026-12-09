@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#063D35"/>
+  <circle cx="256" cy="256" r="192" fill="#0A4D43"/>
+  <!-- Geometric Andean Yachay Sun & Book of Wisdom Wings -->
+  <path d="M256 128 L272 192 L336 208 L288 248 L304 312 L256 272 L208 312 L224 248 L176 208 L240 192 Z" fill="#8FE16B" opacity="0.35"/>
+  <path d="M140 330 C180 300 230 310 256 340 C282 310 332 300 372 330 C340 370 280 375 256 395 C232 375 172 370 140 330 Z" fill="#A6E879"/>
+  <!-- Central Knowledge Crest / Diamond Nodes -->
+  <path d="M256 160 L320 256 L256 352 L192 256 Z" fill="#8FE16B"/>
+  <path d="M256 190 L300 256 L256 322 L212 256 Z" fill="#063D35"/>
+  <circle cx="256" cy="256" r="22" fill="#A6E879"/>
+  <!-- Small Corner Energy Sparks -->
+  <circle cx="160" cy="160" r="10" fill="#8FE16B"/>
+  <circle cx="352" cy="160" r="10" fill="#8FE16B"/>
+  <circle cx="160" cy="352" r="8" fill="#8FE16B"/>
+  <circle cx="352" cy="352" r="8" fill="#8FE16B"/>
+</svg>
