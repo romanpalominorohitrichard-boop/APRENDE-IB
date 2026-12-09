@@ -997,6 +997,7 @@ export const AssistantView: React.FC<AssistantViewProps> = ({
                     <img
                       src={att.previewUrl}
                       alt={att.name}
+                      referrerPolicy="no-referrer"
                       className="w-8 h-8 rounded-lg object-cover border border-[#DCE8D8]"
                     />
                   ) : (

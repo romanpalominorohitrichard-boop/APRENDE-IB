@@ -120,6 +120,7 @@ function mapFirebaseError(err: unknown): { message: string; consoleProviderLink?
 
 export const AuthGate: React.FC<AuthGateProps> = ({ currentUser, onVerified }) => {
   const [tab, setTab] = useState<AuthTab>('login');
+  const [heroImgError, setHeroImgError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showConsoleLink, setShowConsoleLink] = useState(false);
@@ -498,13 +499,24 @@ export const AuthGate: React.FC<AuthGateProps> = ({ currentUser, onVerified }) =
             <circle cx="90" cy="90" r="8" fill="currentColor" />
           </svg>
 
-          <div className="relative h-48 sm:h-56 lg:h-60 overflow-hidden">
-            <img
-              src="/src/assets/images/hero_yachay_banner_1794323818368.jpg"
-              alt="Estudiantes de secundaria en Apurímac"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
+          <div className="relative h-48 sm:h-56 lg:h-60 overflow-hidden bg-[#063D35]">
+            {!heroImgError ? (
+              <img
+                src="/images/hero-yachay-banner.jpg"
+                alt="Estudiantes de secundaria en Apurímac"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgError(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#063D35] via-[#0B5347] to-[#042A24] p-6">
+                <svg viewBox="0 0 240 140" className="w-full max-w-[220px] opacity-85" aria-hidden="true">
+                  <circle cx="120" cy="70" r="46" stroke="#8FE16B" strokeOpacity="0.45" strokeWidth="2" fill="#8FE16B" fillOpacity="0.1" />
+                  <path d="M90 85 L120 42 L150 85 Z" stroke="#8FE16B" strokeWidth="2.5" fill="none" />
+                  <circle cx="120" cy="70" r="8" fill="#8FE16B" />
+                </svg>
+              </div>
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#063D35] via-[#063D35]/40 to-transparent" />
           </div>
 
@@ -524,8 +536,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({ currentUser, onVerified }) =
                   <Gamepad2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <strong className="text-white block">6 Juegos Interactivos Completos</strong>
-                  <span>Quiz Master, Mente Maestra, Memoria Activa, Palabras en Acción, Math Challenge y Conecta y Aprende.</span>
+                  <strong className="text-white block">11 Juegos Interactivos del IB</strong>
+                  <span>Duelo IB, Casos y Debate, Laboratorio IB, Math Challenge, Quiz Master, Sopa de Letras B1–C2 y más.</span>
                 </div>
               </div>
 

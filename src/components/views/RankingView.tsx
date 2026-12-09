@@ -341,7 +341,7 @@ export const RankingView: React.FC<RankingViewProps> = ({
             </div>
             <span className="text-xs text-[#75817A] tabular-nums">
               {combined.length} {combined.length === 1 ? 'registrado' : 'registrados'} · {activePlayers.length}{' '}
-              {activePlayers.length === 1 ? 'con partidas' : 'con partidas'}
+              {activePlayers.length === 1 ? 'activo con partidas' : 'con partidas'}
             </span>
           </div>
 

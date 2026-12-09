@@ -51,7 +51,7 @@ export const OfflineIndicator: React.FC<{ compact?: boolean }> = ({ compact = fa
                 <Info className="w-5 h-5 text-[#063D35] shrink-0 mt-0.5" />
                 <p>
                   <strong>{isOnline ? 'Conexión activa:' : 'Modo sin internet activo:'}</strong>{' '}
-                  Todos los 10 juegos IB, temarios oficiales, mazos de memoria y tu progreso están guardados en tu dispositivo. Puedes cerrar la app y volver a abrirla en cualquier momento sin internet.
+                  Todos los 11 juegos IB, temarios oficiales, mazos de memoria y tu progreso están guardados en tu dispositivo. Puedes cerrar la app y volver a abrirla en cualquier momento sin internet.
                 </p>
               </div>
 

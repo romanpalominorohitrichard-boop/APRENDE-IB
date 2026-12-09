@@ -35,7 +35,7 @@ interface DashboardViewProps {
   onOpenAssistant: () => void;
 }
 
-const renderCoverArtwork = (game: GameDefinition) => {
+const renderFallbackSvg = (game: GameDefinition) => {
   if (game.coverTheme === 'duelo') {
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#063D35] via-[#0B5347] to-[#042A24] relative overflow-hidden">
@@ -117,10 +117,29 @@ const renderCoverArtwork = (game: GameDefinition) => {
     );
   }
   return (
+    <div className="w-full h-full bg-gradient-to-br from-[#063D35] via-[#0B5347] to-[#042A24] relative overflow-hidden flex items-center justify-center">
+      <svg viewBox="0 0 360 180" className="w-full h-full opacity-85" aria-hidden="true">
+        <circle cx="180" cy="90" r="56" stroke="#8FE16B" strokeOpacity="0.4" strokeWidth="2" fill="#8FE16B" fillOpacity="0.08" />
+        <circle cx="180" cy="90" r="30" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1.5" fill="none" />
+        <path d="M120 140 L240 40" stroke="#8FE16B" strokeOpacity="0.25" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+};
+
+const GameCoverArtwork: React.FC<{ game: GameDefinition }> = ({ game }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (!game.coverImage || imgFailed) {
+    return renderFallbackSvg(game);
+  }
+
+  return (
     <img
       src={game.coverImage}
       alt={game.title}
       referrerPolicy="no-referrer"
+      onError={() => setImgFailed(true)}
       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
     />
   );
@@ -140,6 +159,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onOpenAssistant,
 }) => {
   const [subjectTopicsDb, setSubjectTopicsDb] = useState<IBTopicRecord[]>([]);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   useEffect(() => {
     if (selectedSubject === 'todas' || !navigator.onLine) {
@@ -283,13 +303,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative min-h-56 lg:min-h-full">
-            <img
-              src="/src/assets/images/hero_yachay_banner_1794323818368.jpg"
-              alt="Estudiantes de secundaria en Apurímac jugando en Yachay Offline"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
+          <div className="lg:col-span-5 relative min-h-56 lg:min-h-full bg-[#063D35]">
+            {!heroImgFailed ? (
+              <img
+                src="/images/hero-yachay-banner.jpg"
+                alt="Estudiantes de secundaria en Apurímac jugando en Yachay Offline"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#063D35] via-[#0B5347] to-[#042A24] p-6">
+                <svg viewBox="0 0 240 140" className="w-full max-w-[220px] opacity-85" aria-hidden="true">
+                  <circle cx="120" cy="70" r="46" stroke="#8FE16B" strokeOpacity="0.45" strokeWidth="2" fill="#8FE16B" fillOpacity="0.1" />
+                  <path d="M90 85 L120 42 L150 85 Z" stroke="#8FE16B" strokeWidth="2.5" fill="none" />
+                  <circle cx="120" cy="70" r="8" fill="#8FE16B" />
+                </svg>
+              </div>
+            )}
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#063D35] via-[#063D35]/35 to-transparent" />
           </div>
         </div>
@@ -779,7 +810,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 >
                   <div>
                     <div className="relative h-44 w-full overflow-hidden bg-[#063D35]">
-                      {renderCoverArtwork(game)}
+                      <GameCoverArtwork game={game} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
