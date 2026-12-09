@@ -712,6 +712,26 @@ export const AuthGate: React.FC<AuthGateProps> = ({ currentUser, onVerified }) =
             {/* FORM 2: REGISTER */}
             {tab === 'register' && (
               <form onSubmit={handleRegister} className="space-y-4">
+                <div className="rounded-2xl bg-gradient-to-r from-[#EEF6EA] via-[#F5FAF2] to-[#FFFFFF] border border-[#DCE8D8] px-4 py-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                  <div className="space-y-1 text-center sm:text-left">
+                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#063D35] bg-[#8FE16B]/35 px-2.5 py-0.5 rounded-full">
+                      Registro Estudiantil
+                    </span>
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#063D35] leading-snug">
+                      ¡Únete a la comunidad Yachay!
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#75817A] leading-relaxed max-w-xs">
+                      Crea tu perfil para sumar puntos reales, escalar en el ranking y desbloquear insignias IB.
+                    </p>
+                  </div>
+                  <img
+                    src="/images/register-illustration.png"
+                    alt="Estudiantes leyendo y aprendiendo en Yachay Offline"
+                    referrerPolicy="no-referrer"
+                    className="w-36 sm:w-44 h-auto object-contain shrink-0 drop-shadow-xs select-none"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-[#063D35] block">Nombre completo</label>
